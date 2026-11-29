@@ -25,14 +25,26 @@ const Navbar = () => {
         <a href="/" className="text-xl font-bold font-heading">
           WK
         </a>
-        <div className="flex gap-6">
-          {['About', 'Projects', 'Experience', 'Contact'].map((item) => (
+        <div className="flex flex-wrap items-center justify-end gap-2.5 sm:gap-6">
+          {[
+            { label: 'About', href: '#about' },
+            { label: 'Projects', href: '#projects' },
+            { label: 'Experience', href: '#experience' },
+            { label: 'Creative', href: '#creative' },
+            {
+              label: 'Certificates',
+              href: 'https://drive.google.com/drive/folders/1KIj2EWU8XUNYNunaA3V3UGkrEE8rXBhO',
+              external: true,
+            },
+            { label: 'Contact', href: '#contact' },
+          ].map((item) => (
             <a
-              key={item}
-              href={`#${item.toLowerCase()}`}
-              className="text-sm hover:text-primary transition-colors"
+              key={item.label}
+              href={item.href}
+              {...(item.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+              className="text-xs sm:text-sm hover:text-primary transition-colors"
             >
-              {item}
+              {item.label}
             </a>
           ))}
         </div>

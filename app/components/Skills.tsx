@@ -6,24 +6,52 @@ import { motion } from 'framer-motion'
 const Skills = () => {
   const skillsData = [
     {
-      category: 'Languages & Frameworks',
-      skills: ['Python', 'C++', 'PyTorch', 'TensorFlow', 'FastAPI', 'CUDA', 'SQL'],
+      category: 'AI and computer vision',
+      skills: [
+        'Python',
+        'OpenCV',
+        'YOLOv8',
+        'TensorFlow/Keras',
+        'Transfer learning',
+        'Image classification',
+        'Object detection',
+        'Model evaluation',
+      ],
     },
     {
-      category: 'Computer Vision',
-      skills: ['OpenCV', 'YOLO', 'Segment Anything (SAM)', 'CLIP', 'Hugging Face', 'DINO'],
+      category: 'Backend and data',
+      skills: [
+        'FastAPI',
+        'Flask',
+        'REST API design',
+        'SQL',
+        'PostgreSQL',
+        'Supabase Auth & Storage',
+        'Relational data modelling',
+      ],
     },
     {
-      category: 'Deep Learning',
-      skills: ['CNNs', 'Transformers', 'GANs', 'Diffusion Models', 'GNNs', 'Explainable AI'],
+      category: 'Frontend and mobile',
+      skills: ['React', 'JavaScript', 'HTML', 'CSS', 'Flutter'],
     },
     {
-      category: 'MLOps & Deployment',
-      skills: ['Docker', 'Kubernetes', 'AWS (Sagemaker)', 'GCP', 'MLflow', 'GitHub Actions'],
+      category: 'Algorithms and planning',
+      skills: ['Graphs', 'Topological sorting', 'Constraint-based scheduling', 'Spaced repetition'],
     },
     {
-      category: 'Data Science',
-      skills: ['Pandas', 'NumPy', 'Scikit-learn', 'Matplotlib', 'Streamlit', 'Weights & Biases'],
+      category: 'Interactive development',
+      skills: ['Unity', 'C#', 'WebAR', 'Marker tracking', '3D interaction'],
+    },
+    {
+      category: 'Creative production',
+      skills: [
+        'Photography',
+        'Videography',
+        'Reel editing',
+        'Campaign planning',
+        'Social media strategy',
+        'Creative direction',
+      ],
     },
   ]
 
@@ -41,7 +69,7 @@ const Skills = () => {
             Technical Expertise
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            A comprehensive list of the tools and technologies I use to build intelligent systems
+            Skills connected directly to my engineering projects, interactive prototypes, and creative production
           </p>
         </motion.div>
 

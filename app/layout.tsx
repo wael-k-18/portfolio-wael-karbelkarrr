@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import { Inter, Space_Grotesk } from 'next/font/google'
+import LinkCursor from './components/LinkCursor'
 import './globals.css'
 
 const inter = Inter({
@@ -75,6 +76,7 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
       </head>
       <body className={`${inter.variable} ${spaceGrotesk.variable} antialiased`}>
+        <LinkCursor />
         {children}
       </body>
     </html>
