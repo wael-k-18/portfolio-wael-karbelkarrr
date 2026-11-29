@@ -6,52 +6,24 @@ import { motion } from 'framer-motion'
 const Skills = () => {
   const skillsData = [
     {
-      category: 'AI and computer vision',
-      skills: [
-        'Python',
-        'OpenCV',
-        'YOLOv8',
-        'TensorFlow/Keras',
-        'Transfer learning',
-        'Image classification',
-        'Object detection',
-        'Model evaluation',
-      ],
+      category: 'Languages & Frameworks',
+      skills: ['Python', 'C++', 'PyTorch', 'TensorFlow', 'FastAPI', 'CUDA', 'SQL'],
     },
     {
-      category: 'Backend and data',
-      skills: [
-        'FastAPI',
-        'Flask',
-        'REST API design',
-        'SQL',
-        'PostgreSQL',
-        'Supabase Auth & Storage',
-        'Relational data modelling',
-      ],
+      category: 'Computer Vision',
+      skills: ['OpenCV', 'YOLO', 'Segment Anything (SAM)', 'CLIP', 'Hugging Face', 'DINO'],
     },
     {
-      category: 'Frontend and mobile',
-      skills: ['React', 'JavaScript', 'HTML', 'CSS', 'Flutter'],
+      category: 'Deep Learning',
+      skills: ['CNNs', 'Transformers', 'GANs', 'Diffusion Models', 'GNNs', 'Explainable AI'],
     },
     {
-      category: 'Algorithms and planning',
-      skills: ['Graphs', 'Topological sorting', 'Constraint-based scheduling', 'Spaced repetition'],
+      category: 'MLOps & Deployment',
+      skills: ['Docker', 'Kubernetes', 'AWS (Sagemaker)', 'GCP', 'MLflow', 'GitHub Actions'],
     },
     {
-      category: 'Interactive development',
-      skills: ['Unity', 'C#', 'WebAR', 'Marker tracking', '3D interaction'],
-    },
-    {
-      category: 'Creative production',
-      skills: [
-        'Photography',
-        'Videography',
-        'Reel editing',
-        'Campaign planning',
-        'Social media strategy',
-        'Creative direction',
-      ],
+      category: 'Data Science',
+      skills: ['Pandas', 'NumPy', 'Scikit-learn', 'Matplotlib', 'Streamlit', 'Weights & Biases'],
     },
   ]
 
@@ -63,13 +35,14 @@ const Skills = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="mb-16"
+          className="text-center mb-16"
         >
           <h2 className="text-4xl md:text-5xl font-bold font-heading mb-6">
             Technical Expertise
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Skills connected directly to my engineering projects, interactive prototypes, and creative production</p>
+            A comprehensive list of the tools and technologies I use to build intelligent systems
+          </p>
         </motion.div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
