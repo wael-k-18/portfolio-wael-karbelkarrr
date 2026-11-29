@@ -6,28 +6,12 @@ import { motion } from 'framer-motion'
 const Publications = () => {
   const publications = [
     {
-      title: 'Efficient Object Detection for Edge Devices using Knowledge Distillation',
-      venue: 'CVPR 2024',
-      authors: 'W. Karbelkar, A. Smith, J. Chen',
-      link: '#',
-    },
-    {
-      title: 'Self-Supervised Learning for Medical Image Segmentation with Limited Labels',
-      venue: 'MICCAI 2023',
-      authors: 'W. Karbelkar, M. Johnson, R. Patel',
-      link: '#',
-    },
-    {
-      title: 'Real-Time Semantic Segmentation on Mobile GPUs: A Comprehensive Study',
-      venue: 'ICCV Workshop 2023',
-      authors: 'W. Karbelkar, S. Williams',
-      link: '#',
-    },
-    {
-      title: 'Adversarial Robustness in Autonomous Vehicle Perception Systems',
-      venue: 'NeurIPS 2022',
-      authors: 'W. Karbelkar, K. Brown, L. Davis',
-      link: '#',
+      title:
+        'Deep Learning-Based Intelligent E-Waste Classification System for Smart Recycling Using YOLOv8 and Roboflow',
+      venue: 'IRJMETS – Volume 8, Issue 10, October 2026',
+      status:
+        'Accepted for publishing in IRJMETS – Volume 8, Issue 10, October 2026.',
+      link: 'https://drive.google.com/drive/folders/1m3fWWB2nnPpPdeFd3gXVfRYnUDC-jN9u',
     },
   ]
 
@@ -38,38 +22,40 @@ const Publications = () => {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.6 }}
-        className="text-center mb-16"
+        className="mb-16"
       >
         <h2 className="text-4xl md:text-5xl font-bold font-heading mb-6">
           Publications
         </h2>
         <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-          Research papers and contributions to the ML/CV community
+          Research work in deep learning and computer vision for smart recycling
         </p>
       </motion.div>
 
       <div className="max-w-4xl mx-auto space-y-6">
         {publications.map((pub, index) => (
-          <motion.div
+          <motion.a
             key={pub.title}
+            href={pub.link}
+            target="_blank"
+            rel="noopener noreferrer"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: index * 0.1 }}
-            className="p-6 border border-border rounded-xl hover:border-primary hover:bg-accent/30 transition-all duration-300 group"
+            className="block p-6 md:p-8 border border-border rounded-xl hover:border-primary hover:bg-accent/30 transition-all duration-300 group cursor-pointer"
           >
-            <h3 className="text-lg font-bold font-heading mb-2 group-hover:text-primary transition-colors">
+            <span className="inline-block text-xs font-medium uppercase tracking-wider px-3 py-1 bg-accent rounded-full mb-4">
+              Accepted · {pub.venue}
+            </span>
+            <h3 className="text-xl font-bold font-heading mb-3 group-hover:text-primary transition-colors">
               {pub.title}
             </h3>
-            <p className="text-muted-foreground mb-2">{pub.authors}</p>
-            <p className="text-sm font-medium text-primary mb-4">{pub.venue}</p>
-            <a
-              href={pub.link}
-              className="inline-flex items-center text-sm font-medium hover:underline"
-            >
-              View Paper →
-            </a>
-          </motion.div>
+            <p className="text-muted-foreground mb-5">{pub.status}</p>
+            <span className="inline-flex items-center text-sm font-medium group-hover:underline">
+              View Paper &amp; Acceptance →
+            </span>
+          </motion.a>
         ))}
       </div>
     </section>

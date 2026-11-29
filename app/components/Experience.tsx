@@ -6,36 +6,58 @@ import { motion } from 'framer-motion'
 const Experience = () => {
   const experiences = [
     {
-      company: 'Tech Innovations Corp',
-      role: 'Senior AI/ML Developer',
-      period: '2023 - Present',
-      description: 'Leading the Computer Vision team in developing advanced object recognition systems and MLOps infrastructure.',
+      company: 'EcoRecycle AI',
+      role: 'Client Project Intern',
+      period: '',
+      description:
+        'Translated a client’s recycling and rewards requirements into a mobile workflow, API contracts, and a relational data model.',
       achievements: [
-        'Reduced model inference latency by 45% using TensorRT optimization',
-        'Implemented a scalable data labeling pipeline handling 1M+ images/month',
-        'Led the transition to a cloud-native ML infrastructure using Kubernetes and Kubeflow',
+        'Designed the end-to-end mobile recycling flow from device selection and photo upload to condition scoring and reward points',
+        'Defined the technical stack, backend service flow, and API contracts with Flutter and FastAPI',
+        'Structured the relational database schema on Supabase and PostgreSQL with YOLOv8-based image verification',
       ],
     },
     {
-      company: 'Future Mobility Systems',
-      role: 'ML Developer',
-      period: '2021 - 2023',
-      description: 'Developed perception algorithms for autonomous delivery robots and small-scale AV platforms.',
+      company: 'Social Media Marketing Agency',
+      role: 'Co-founder & Media Strategist',
+      period: '',
+      description:
+        'Planned campaigns and produced reels, promotional content, and brand storytelling for local hospitality businesses.',
       achievements: [
-        'Achieved 98.5% mAP on custom pedestrian detection datasets',
-        'Implemented sensor fusion algorithms combining LiDAR and stereo camera data',
-        'Optimized models for deployment on edge devices like NVIDIA Jetson Nano',
+        'Directed campaign planning, reels production, and brand storytelling for hospitality clients',
+        'Past client work includes Upper Deck – Sky Lounge, Yummy Treats, Kalavtika, and Ibris',
       ],
     },
     {
-      company: 'Data Science Hub',
-      role: 'Junior Data Scientist',
-      period: '2020 - 2021',
-      description: 'Worked on predictive analytics and natural language processing tasks for enterprise clients.',
+      company: 'Vision Blend',
+      role: 'Content Creator',
+      period: '~1 Year',
+      description:
+        'Worked in photography, videography, and social content production for approximately one year.',
       achievements: [
-        'Developed sentiment analysis models for customer feedback automation',
-        'Automated ETL pipelines reducing manual data prep time by 70%',
-        'Built interactive dashboards for model performance monitoring',
+        'Produced photography, videography, and social-first visual content across campaigns',
+      ],
+    },
+    {
+      company: 'E-Cell · Bharati Vidyapeeth, Kharghar',
+      role: 'Social Media & Leadership',
+      period: '',
+      description:
+        'Held social media and leadership responsibilities, including content planning, team coordination, and promotion of entrepreneurship activities.',
+      achievements: [
+        'Led content planning and promotional outreach for campus entrepreneurship activities',
+        'Coordinated across student teams to organize and publicize E-Cell initiatives',
+      ],
+    },
+    {
+      company: 'Momentum Health Club',
+      role: 'Core Member · Public Relations & Social Media',
+      period: '',
+      description:
+        'Served on Momentum Health Club’s core team as a public relations member and managed the club’s social media.',
+      achievements: [
+        'Participated on the college club’s core organizing team in a public relations role',
+        'Managed the club’s social media presence, announcements, and community engagement',
       ],
     },
   ]
@@ -49,7 +71,7 @@ const Experience = () => {
         transition={{ duration: 0.6 }}
         className="max-w-4xl mx-auto"
       >
-        <h2 className="text-4xl md:text-5xl font-bold font-heading mb-16 text-center">
+        <h2 className="text-4xl md:text-5xl font-bold font-heading mb-16">
           Work Experience
         </h2>
 
@@ -68,7 +90,9 @@ const Experience = () => {
                   <div className="text-lg font-bold font-heading group-hover:text-primary transition-colors">
                     {exp.company}
                   </div>
-                  <div className="text-sm text-muted-foreground">{exp.period}</div>
+                  {exp.period && (
+                    <div className="text-sm text-muted-foreground mt-1">{exp.period}</div>
+                  )}
                 </div>
 
                 <div className="md:w-2/3 relative">

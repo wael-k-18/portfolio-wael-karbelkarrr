@@ -11,25 +11,33 @@ const About = () => {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.6 }}
-        className="max-w-3xl mx-auto text-center"
+        className="max-w-3xl"
       >
         <h2 className="text-4xl md:text-5xl font-bold font-heading mb-6">
           About Me
         </h2>
-        <div className="prose prose-invert max-w-none text-left">
-          <p className="mb-4 text-lg">
-            I'm Wael Karbelkar, an AI/ML Developer passionate about building intelligent systems that solve real-world problems.
-            With a strong foundation in Computer Vision and Deep Learning, I specialize in developing end-to-end ML solutions —
-            from data preprocessing and model architecture design to deployment and monitoring.
+        <div className="max-w-none text-left space-y-4">
+          <p className="text-lg leading-relaxed">
+            I’m Wael, a B.Tech Computer Science and Engineering student specializing in AI and Machine Learning at
+            Bharati Vidyapeeth, Kharghar. I’m especially interested in computer vision and the software around it —
+            driven by a simple question: <em>Once a model detects something, what should the application do next?</em>
           </p>
-          <p className="mb-4 text-lg">
-            My expertise spans across PyTorch, TensorFlow, and modern MLOps practices. I've worked on projects ranging from
-            real-time object detection systems to large-scale image classification pipelines, always focusing on production-ready
-            solutions that deliver measurable impact.
+          <p className="text-lg leading-relaxed">
+            That question shows up across my work. In my ambulance-priority project, a detection feeds into a
+            traffic-signal decision. In EcoRecycle AI, a device assessment feeds into a recycling reward. I’ve also
+            completed a tech internship at Intermind Solutions, where I worked in Figma to build the UI for an app,
+            and I enjoy building interactive worlds people can explore — from a browser-based AR museum to a voxel
+            world in Unity.
           </p>
-          <p className="text-lg">
-            When I'm not training models, you'll find me contributing to open-source projects, reading the latest ML research papers,
-            or experimenting with new architectures and techniques.
+          <p className="text-lg leading-relaxed">
+            My creative background spans graphic design, photography, videography, and social media. I spent about a
+            year creating content at Vision Blend, served on Momentum Health Club’s core team as a public relations
+            member managing the club’s social media, and later co-founded a social media marketing agency. I’m
+            currently interested in opportunities across AI/ML, computer vision, and full-stack development.
+          </p>
+          <p className="text-lg leading-relaxed text-muted-foreground">
+            Outside of tech and design, I stay active in sports as a footballer, swimmer, and sprinter — and unwind
+            through painting and gardening.
           </p>
         </div>
       </motion.div>
@@ -42,9 +50,18 @@ const About = () => {
         className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-6"
       >
         {[
-          { title: 'Computer Vision', desc: 'Object detection, segmentation, classification' },
-          { title: 'Deep Learning', desc: 'CNNs, Transformers, GANs, Diffusion models' },
-          { title: 'MLOps', desc: 'Model deployment, monitoring, CI/CD pipelines' },
+          {
+            title: 'AI/ML & Computer Vision',
+            desc: 'Detection-to-decision systems, from traffic priority to EcoRecycle AI',
+          },
+          {
+            title: 'Full-Stack, UI & Interactive',
+            desc: 'App UI design in Figma (Intermind Solutions), browser AR, and Unity worlds',
+          },
+          {
+            title: 'Creative & Brand Strategy',
+            desc: 'Graphic design, photography, videography, Vision Blend, Momentum Health Club PR, and agency co-founder',
+          },
         ].map((skill, i) => (
           <motion.div
             key={skill.title}

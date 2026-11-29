@@ -6,32 +6,28 @@ import { motion } from 'framer-motion'
 const Projects = () => {
   const projects = [
     {
-      name: 'E-commerce Computer Vision System',
-      description: 'Automated product recognition and categorization system using YOLOv8 and custom CNN architecture.',
-      tech: ['Python', 'PyTorch', 'YOLOv8', 'FastAPI', 'Docker'],
-      impact: 'Increased product catalog accuracy by 94%',
-      link: '#',
+      name: 'EcoRecycle AI',
+      subtitle: 'Client internship project',
+      description:
+        'Designed a mobile recycling workflow where users select a device, upload photos and receive a condition-based score linked to reward points. My project work included the technical stack, backend service flow, API design and database structure.',
+      tech: ['Flutter', 'FastAPI', 'Supabase', 'PostgreSQL', 'YOLOv8-based image verification'],
+      link: 'https://github.com/wael-k-18/ewaste-recyling-app-demo',
     },
     {
-      name: 'Real-time Object Detection Mobile App',
-      description: 'Mobile application for real-time object detection with edge deployment using TensorFlow Lite.',
-      tech: ['TensorFlow Lite', 'Flutter', 'Kotlin', 'MLKit'],
-      impact: '99ms inference time on mid-range devices',
-      link: '#',
+      name: 'AmbuRouteAI / ResQRoute AI',
+      subtitle: 'Ambulance signal-priority prototype',
+      description:
+        'Built a prototype that connects ambulance detection with location and route information to determine when an approaching ambulance should receive signal priority and when normal traffic flow should resume.',
+      tech: ['Python', 'YOLOv8', 'OpenCV', 'GPS proximity', 'geofencing', 'Google Maps API'],
+      link: 'https://github.com/wael-k-18/ambulance-route-ai-driven-detection-traffic-signal',
     },
     {
-      name: 'Medical Image Analysis Platform',
-      description: 'Deep learning platform for automated medical image analysis with explainable AI features.',
-      tech: ['PyTorch', 'MONAI', 'Grad-CAM', 'React', 'FastAPI'],
-      impact: '85% reduction in manual review time',
-      link: '#',
-    },
-    {
-      name: 'Autonomous Vehicle Perception',
-      description: 'Multi-modal perception system integrating LiDAR, cameras, and radar for autonomous navigation.',
-      tech: ['ROS2', 'PointNet++, PyTorch', 'C++', 'CUDA'],
-      impact: '0.08m positional accuracy in dense urban environments',
-      link: '#',
+      name: 'Real-Time Face Mask Detection',
+      subtitle: 'Deep learning project',
+      description:
+        'Built a two-stage webcam pipeline. A face detector locates each face, then a fine-tuned MobileNetV2 classifies the crop as masked or unmasked and displays a confidence score.',
+      tech: ['Python', 'OpenCV DNN', 'SSD ResNet-10', 'MobileNetV2', 'TensorFlow/Keras', 'confusion matrix evaluation'],
+      link: 'https://github.com/wael-k-18/face-mask-detection',
     },
   ]
 
@@ -42,53 +38,56 @@ const Projects = () => {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.6 }}
-        className="text-center mb-16"
+        className="mb-16"
       >
         <h2 className="text-4xl md:text-5xl font-bold font-heading mb-6">
           Featured Projects
         </h2>
         <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-          A selection of my recent work in AI/ML, computer vision, and deep learning
+          A selection of my work across computer vision, AI/ML systems, and full-stack applications
         </p>
       </motion.div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-6xl mx-auto">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
         {projects.map((project, index) => (
-          <motion.div
+          <motion.a
             key={project.name}
+            href={project.link}
+            target="_blank"
+            rel="noopener noreferrer"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: index * 0.1 }}
-            className="p-6 border border-border rounded-xl hover:border-primary hover:bg-accent/50 transition-all duration-300 group"
+            className="flex flex-col justify-between p-6 border border-border rounded-xl hover:border-primary hover:bg-accent/50 transition-all duration-300 group cursor-pointer"
           >
-            <h3 className="text-xl font-bold font-heading mb-3 group-hover:text-primary transition-colors">
-              {project.name}
-            </h3>
-            <p className="text-muted-foreground mb-4">{project.description}</p>
-
-            <div className="flex flex-wrap gap-2 mb-4">
-              {project.tech.map((tech) => (
-                <span
-                  key={tech}
-                  className="text-xs px-3 py-1 bg-accent rounded-full"
-                >
-                  {tech}
-                </span>
-              ))}
+            <div>
+              <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground mb-2">
+                {project.subtitle}
+              </p>
+              <h3 className="text-xl font-bold font-heading mb-3 group-hover:text-primary transition-colors">
+                {project.name}
+              </h3>
+              <p className="text-muted-foreground mb-5 leading-relaxed">{project.description}</p>
             </div>
 
-            <div className="text-sm font-medium text-primary mb-4">
-              Impact: {project.impact}
-            </div>
+            <div>
+              <div className="flex flex-wrap gap-2 mb-5">
+                {project.tech.map((tech) => (
+                  <span
+                    key={tech}
+                    className="text-xs px-3 py-1 bg-accent rounded-full"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
 
-            <a
-              href={project.link}
-              className="inline-flex items-center text-sm font-medium hover:underline"
-            >
-              View Details →
-            </a>
-          </motion.div>
+              <span className="inline-flex items-center text-sm font-medium group-hover:underline">
+                View on GitHub →
+              </span>
+            </div>
+          </motion.a>
         ))}
       </div>
     </section>
